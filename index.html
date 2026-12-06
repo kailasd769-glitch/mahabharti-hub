@@ -1349,18 +1349,28 @@
           if (!res.ok) continue;
           const data = await res.json();
           if (!Array.isArray(data)) continue;
+          const catMap = {
+            "पोलीस भरती": "police",
+            "तलाठी भरती २०२७": "talathi",
+            "मराठी व्याकरण": "marathi",
+            "महाराष्ट्र GK": "gk",
+            "ग्रामसेवक व सरळसेवा": "gramsevak"
+          };
           data.forEach(item => {
-            if (item && item.id && item.q && Array.isArray(item.opts) && item.opts.length === 4 && !existingIds.has(item.id)) {
+            const opts = item.opts || item.options;
+            if (item && item.id && item.q && Array.isArray(opts) && opts.length === 4 && !existingIds.has(item.id)) {
               existingIds.add(item.id);
               QUESTION_BANK.push({
                 id: String(item.id),
-                category: item.category || "gk",
+                category: catMap[item.category] || item.category || "gk",
                 pyq: !!item.pyq,
                 q: item.q,
-                opts: item.opts,
+                opts: opts,
                 ans: Number(item.ans),
                 exp: item.exp || ""
               });
+            }
+          });
               added++;
             }
           });
