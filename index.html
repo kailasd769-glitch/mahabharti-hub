@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MahaBharti Hub" />
+  <meta name="description" content="MahaBharti Hub - पोलीस भरती, तलाठी भरती २०२७, ग्रामसेवक, सरळसेवा आणि MPSC साठी मोफत दैनंदिन मराठी मॉक टेस्ट व सराव प्रश्नसंच." />
+  <link rel="manifest" href="./manifest.json" />
+  <title>MahaBharti Hub — महाराष्ट्र सरकारी परीक्षा सराव अ‍ॅप</title>
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & THEME VARIABLES (Zero External CSS Dependencies)
+       ===================================================================== */
+    :root {
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --indigo: #2563eb;
+      --indigo-soft: #eff6ff;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --amber-soft: #fffbeb;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --bg-outer: #e2e8f0;
+      --bg-app: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Mukta", sans-serif;
+    }
+
+    html.dark {
+      --bg-outer: #020617;
+      --bg-app: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-light: #94a3b8;
+      --border: #334155;
+      --indigo-soft: rgba(37, 99, 235, 0.18);
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --green-soft: rgba(22, 163, 74, 0.18);
+      --red-soft: rgba(220, 38, 38, 0.18);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-outer);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Mobile-first App Shell */
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg-app);
+      box-shadow: 0 0 36px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 76px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--amber);
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #bfdbfe;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .streak-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-install {
+      background: var(--amber);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-install:active { transform: scale(0.95); }
+
+    /* Main Content Area */
+    .app-main {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 8px;
+      z-index: 30;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+      font-family: var(--font-sans);
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-btn span {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .nav-btn.active {
+      color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .nav-dot {
+      position: absolute;
+      top: 5px;
+      right: 20px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      display: none;
+    }
+
+    .nav-dot.show { display: block; }
+
+    /* Cards & Reusable Blocks */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-light);
+    }
+
+    .section-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    /* Quick Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--indigo);
+    }
+
+    .stat-val.green { color: var(--green); }
+    .stat-val.amber { color: var(--amber-dark); }
+
+    .stat-lbl {
+      margin: 2px 0 0;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    /* Hero Daily Quiz Card */
+    .hero-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #1e1b4b 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .pill-amber {
+      background: var(--amber);
+      color: var(--navy-dark);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .hero-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: #bfdbfe;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .hero-desc {
+      margin: 6px 0 14px;
+      font-size: 12px;
+      color: #dbeafe;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-full { width: 100%; }
+    .btn-primary { background: var(--indigo); color: #ffffff; }
+    .btn-navy { background: var(--navy); color: #ffffff; }
+    .btn-amber { background: var(--amber); color: var(--navy-dark); }
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-red { background: var(--red); color: #ffffff; }
+    .btn-ghost { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border); }
+
+    /* Quick Action 2-Col Grid */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      font-family: var(--font-sans);
+      color: var(--text-main);
+    }
+
+    .action-card:active { transform: scale(0.98); }
+
+    .action-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .action-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .action-sub {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    /* Category Cards */
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      box-shadow: var(--shadow);
+    }
+
+    .cat-card:active { transform: scale(0.99); }
+
+    .cat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--indigo-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .cat-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cat-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .cat-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--indigo);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--indigo);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.green { background: var(--green); }
+    .progress-fill.amber { background: var(--amber); }
+
+    /* SuperProfile Promo Card */
+    .promo-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffedd5 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      padding: 16px;
+      color: #0f172a;
+    }
+
+    html.dark .promo-card {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(234, 88, 12, 0.14) 100%);
+      color: #f8fafc;
+    }
+
+    .promo-badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .promo-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .promo-sub {
+      margin: 5px 0 12px;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .promo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-now {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    html.dark .price-now { color: var(--amber); }
+
+    .price-old {
+      font-size: 12px;
+      text-decoration: line-through;
+      color: var(--text-light);
+      margin-left: 6px;
+    }
+
+    /* AdSense Slot */
+    .ad-slot {
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .ad-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-light);
+    }
+
+    .ad-text {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* Segmented Control / Tabs */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-tabs.two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .seg-btn.active {
+      background: var(--indigo);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Exam Overlay Screen */
+    .exam-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: var(--bg-outer);
+      display: none;
+      justify-content: center;
+    }
+
+    .exam-screen.show { display: flex; }
+
+    .exam-container {
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exam-topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .exam-pill {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .exam-icon-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .exam-icon-btn.bookmarked {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber-dark);
+    }
+
+    .exam-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .tag.pyq {
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+    }
+
+    .tag.marked {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .q-text {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .opts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.selected .opt-letter { background: var(--indigo); color: #fff; }
+    .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+    .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+
+    .opt-text {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .exp-box {
+      background: var(--indigo-soft);
+      border-left: 4px solid var(--indigo);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .exam-footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Result Score Ring */
+    .score-ring-wrap {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 14px;
+    }
+
+    .score-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Settings & Menu Rows */
+    .menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 4px;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      width: 100%;
+      text-align: left;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    .menu-row:last-child { border-bottom: none; }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    input:checked + .slider { background: var(--indigo); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Modal & Drawer */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    @media (min-width: 520px) {
+      .modal-overlay { align-items: center; padding: 16px; }
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86vh;
+      background: var(--bg-card);
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (min-width: 520px) {
+      .modal-box { border-radius: 22px; }
+    }
+
+    .modal-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: var(--bg-subtle);
+      border: none;
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Palette Grid */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .pal-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .pal-btn.answered { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .pal-btn.marked { background: var(--amber-soft); border-color: var(--amber); color: var(--amber-dark); }
+    .pal-btn.current { background: var(--indigo); border-color: var(--indigo); color: #ffffff; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      display: none;
+    }
+
+    html.dark .toast { background: #f8fafc; color: #0f172a; }
+    .toast.show { display: block; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Header -->
+    <header class="app-header">
+      <div class="brand-wrap">
+        <div class="brand-badge" aria-hidden="true">MH</div>
+        <div>
+          <h1 class="brand-title">MahaBharti Hub</h1>
+          <p class="brand-sub">महाराष्ट्र सरकारी परीक्षा सराव</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="streak-pill" title="Daily Streak">
+          <span>🔥</span>
+          <span id="header-streak">0</span>
+        </div>
+        <button class="btn-install" onclick="handleInstallApp()">Install App</button>
+      </div>
+    </header>
+
+    <!-- Dynamic Main Tab Content -->
+    <main id="app-main" class="app-main"></main>
+
+    <!-- Fixed 5-Tab Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" id="nav-practice" onclick="switchTab('practice')">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span>Practice</span>
+      </button>
+      <button class="nav-btn" id="nav-saved" onclick="switchTab('saved')">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+        <span>Saved</span>
+        <span id="saved-dot" class="nav-dot"></span>
+      </button>
+      <button class="nav-btn" id="nav-notes" onclick="switchTab('notes')">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>Notes</span>
+      </button>
+      <button class="nav-btn" id="nav-menu" onclick="switchTab('menu')">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>Menu</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Full-Screen Exam Overlay (Hides Bottom Nav) -->
+  <div id="exam-screen" class="exam-screen" role="dialog" aria-modal="true">
+    <div id="exam-container" class="exam-container"></div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-overlay" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title" class="modal-title">Info</h3>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-foot" class="modal-foot hidden"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. APP_CONFIG — Edit SuperProfile link, pricing & external JSON paths here
+    // =========================================================================
+    const APP_CONFIG = {
+      brandName: "MahaBharti Hub",
+      bundleTitle: "तलाठी व पोलीस भरती २०२७ - संपूर्ण PDF स्टडी किट",
+      bundleSubtitle: "५०००+ IMP प्रश्न, मागील प्रश्नपत्रिका आणि मराठी व्याकरण नोट्स",
+      bundlePrice: "₹149",
+      bundleOldPrice: "₹499",
+      bundleUrl: "https://superprofile.bio/your-bundle-link",
+      contactEmail: "contact@mahabhartihub.in",
+      externalJsonUrls: [
+        "./data/police.json",
+        "./data/talathi.json",
+        "./data/marathi.json",
+        "./data/gk.json",
+        "./data/gramsevak.json"
+      ]
+    };
+
+    const CATEGORIES = [
+      { id: "police", name: "पोलीस भरती", icon: "👮" },
+      { id: "talathi", name: "तलाठी भरती २०२७", icon: "📋" },
+      { id: "marathi", name: "मराठी व्याकरण", icon: "✍️" },
+      { id: "gk", name: "महाराष्ट्र GK", icon: "🗺️" },
+      { id: "gramsevak", name: "ग्रामसेवक व सरळसेवा", icon: "🌾" }
+    ];
+
+    const OPT_LABELS = ["अ", "ब", "क", "ड"];
+
+    // =========================================================================
+    // 2. 60 FACTUALLY VERIFIED MARATHI MCQS (12 per category, 25+ PYQs)
+    // =========================================================================
+    let QUESTION_BANK = [
+      // -------------------- POLICE BHARTI (12 Qs) --------------------
+      { id: "POL01", category: "police", pyq: true, q: "महाराष्ट्र पोलीस दलाचे ब्रीदवाक्य कोणते आहे?", opts: ["सत्यमेव जयते", "सद्रक्षणाय खलनिग्रहणाय", "यतो धर्मस्ततो जयः", "सेवा परमो धर्मः"], ans: 1, exp: "'सद्रक्षणाय खलनिग्रहणाय' (सज्जनांचे रक्षण आणि दुष्टांचे निर्दालन) हे महाराष्ट्र पोलीस दलाचे अधिकृत ब्रीदवाक्य आहे." },
+      { id: "POL02", category: "police", pyq: true, q: "महाराष्ट्र पोलीस अकादमी (MPA) कोठे स्थित आहे?", opts: ["पुणे", "नागपूर", "नाशिक", "मुंबई"], ans: 2, exp: "महाराष्ट्र पोलीस अकादमी (MPA) नाशिक येथे असून तेथे पोलीस अधिकाऱ्यांना प्रशिक्षण दिले जाते." },
+      { id: "POL03", category: "police", pyq: false, q: "महाराष्ट्र पोलीस दलातील सर्वोच्च पद कोणते आहे?", opts: ["पोलीस आयुक्त", "पोलीस महासंचालक (DGP)", "पोलीस महानिरीक्षक", "पोलीस अधीक्षक"], ans: 1, exp: "पोलीस महासंचालक (Director General of Police - DGP) हे राज्यातील पोलीस दलाचे सर्वोच्च पद असते." },
+      { id: "POL04", category: "police", pyq: true, q: "जिल्ह्यातील ग्रामीण पोलीस प्रशासनाचा प्रमुख कोण असतो?", opts: ["जिल्हाधिकारी", "पोलीस अधीक्षक (SP)", "तहसीलदार", "पोलीस निरीक्षक"], ans: 1, exp: "ग्रामीण जिल्ह्यातील पोलीस प्रशासनाचा प्रमुख 'पोलीस अधीक्षक' (Superintendent of Police - SP) असतो." },
+      { id: "POL05", category: "police", pyq: false, q: "भारतात 'पोलीस स्मृती दिन' दरवर्षी कोणत्या तारखेला पाळला जातो?", opts: ["२१ ऑक्टोबर", "२६ नोव्हेंबर", "२ जानेवारी", "१५ ऑगस्ट"], ans: 0, exp: "कर्तव्य बजावताना हुतात्मा झालेल्या पोलिसांच्या स्मरणार्थ दरवर्षी २१ ऑक्टोबर हा दिवस पोलीस स्मृती दिन म्हणून पाळला जातो." },
+      { id: "POL06", category: "police", pyq: true, q: "एका संख्येचे २०% म्हणजे ६० आहे, तर ती संख्या कोणती?", opts: ["२५०", "३००", "३५०", "४००"], ans: 1, exp: "X × (२०/१००) = ६० म्हणून X = (६० × १००) / २० = ३००." },
+      { id: "POL07", category: "police", pyq: true, q: "एक गाडी ताशी ६० किमी वेगाने धावते, तर ती २.५ तासांत किती अंतर कापेल?", opts: ["१२० किमी", "१४० किमी", "१५० किमी", "१८० किमी"], ans: 2, exp: "अंतर = वेग × वेळ = ६० × २.५ = १५० किमी." },
+      { id: "POL08", category: "police", pyq: false, q: "भारतीय संविधानाच्या कोणत्या कलमामध्ये 'कायद्यापुढे समानता' दिली आहे?", opts: ["कलम १२", "कलम १४", "कलम १९", "कलम २१"], ans: 1, exp: "संविधानाच्या कलम १४ मध्ये सर्व नागरिकांना कायद्यापुढे समानता व कायद्याचे समान संरक्षण दिले आहे." },
+      { id: "POL09", category: "police", pyq: true, q: "संख्यामालिका पूर्ण करा: ५, १०, २०, ४०, ?", opts: ["६०", "७०", "८०", "९०"], ans: 2, exp: "प्रत्येक पुढील संख्या आधीच्या संख्येच्या दुप्पट आहे (४० × २ = ८०)." },
+      { id: "POL10", category: "police", pyq: false, q: "भारतात आपत्कालीन मदतीसाठी कोणता एकच राष्ट्रीय क्रमांक वापरला जातो?", opts: ["१०८", "११२", "१०१", "१०९८"], ans: 1, exp: "११२ हा राष्ट्रीय आपत्कालीन प्रतिसाद क्रमांक (ERSS) असून त्यावरून पोलीस, अग्निशमन व वैद्यकीय मदत मिळते." },
+      { id: "POL11", category: "police", pyq: true, q: "१२, १५, १८ आणि २१ या चार संख्यांची सरासरी किती?", opts: ["१५.५", "१६", "१६.५", "१७"], ans: 2, exp: "सरासरी = (१२ + १५ + १८ + २१) / ४ = ६६ / ४ = १६.५." },
+      { id: "POL12", category: "police", pyq: false, q: "महाराष्ट्र पोलीस ध्वजाचा रंग कोणता आहे?", opts: ["लाल", "गडद निळा", "हिरवा", "केशरी"], ans: 1, exp: "महाराष्ट्र पोलीस ध्वजाचा रंग गडद निळा असून त्यावर पंचकोनी तारा व हाताचा पंजा हे चिन्ह आहे." },
+
+      // -------------------- TALATHI BHARTI 2027 (12 Qs) --------------------
+      { id: "TAL01", category: "talathi", pyq: true, q: "जमिनीच्या मालकी हक्काची व पिकांची नोंद कोणत्या उताऱ्यात असते?", opts: ["नमुना नं. ८-अ", "७/१२ उतारा", "नमुना नं. ६", "फेरफार रजिस्टर"], ans: 1, exp: "७/१२ (सातबारा) उताऱ्यात जमिनीचा मालक, क्षेत्रफळ, पीक पाहणी व इतर अधिकारांची नोंद असते." },
+      { id: "TAL02", category: "talathi", pyq: true, q: "गावातील जमिनीच्या नोंदी व शेतसारा वसुलीचे काम कोण करतो?", opts: ["ग्रामसेवक", "तलाठी", "सरपंच", "पोलीस पाटील"], ans: 1, exp: "तलाठी हा महसूल विभागाचा गावपातळीवरील कर्मचारी असून तो ७/१२ नोंदी व शेतसारा वसुलीचे काम पाहतो." },
+      { id: "TAL03", category: "talathi", pyq: false, q: "तलाठ्यांच्या कामावर नियंत्रण ठेवणारा नजीकचा अधिकारी कोण असतो?", opts: ["जिल्हाधिकारी", "मंडळ अधिकारी (Circle Officer)", "उपविभागीय अधिकारी", "गटविकास अधिकारी"], ans: 1, exp: "मंडळ अधिकारी (सर्कल ऑफिसर) हा तलाठ्यांच्या कामावर थेट नियंत्रण व देखरेख ठेवतो." },
+      { id: "TAL04", category: "talathi", pyq: true, q: "माहितीचा अधिकार कायदा (RTI Act) भारतात कधी लागू झाला?", opts: ["१५ ऑगस्ट २००५", "१२ ऑक्टोबर २००५", "२६ जानेवारी २००६", "१ मे २००५"], ans: 1, exp: "माहितीचा अधिकार कायदा १२ ऑक्टोबर २००५ पासून भारतात लागू झाला." },
+      { id: "TAL05", category: "talathi", pyq: false, q: "महाराष्ट्र जमीन महसूल अधिनियम कोणत्या वर्षी संमत झाला?", opts: ["१९६०", "१९६२", "१९६६", "१९७१"], ans: 2, exp: "महाराष्ट्र जमीन महसूल अधिनियम, १९६६ (MLRC 1966) नुसार राज्याचा महसूल कारभार चालतो." },
+      { id: "TAL06", category: "talathi", pyq: true, q: "फेरफार नोंदवहीला गाव नमुना क्रमांक किती म्हणतात?", opts: ["गाव नमुना क्र. ६", "गाव नमुना क्र. ७", "गाव नमुना क्र. ८", "गाव नमुना क्र. १२"], ans: 0, exp: "जमिनीच्या मालकी हक्कातील बदलांची (फेरफार) नोंद 'गाव नमुना क्र. ६' मध्ये केली जाते." },
+      { id: "TAL07", category: "talathi", pyq: false, q: "एका वस्तूची खरेदी किंमत ₹४०० व विक्री किंमत ₹५०० असल्यास शेकडा नफा किती?", opts: ["२०%", "२५%", "३०%", "१५%"], ans: 1, exp: "नफा = ₹१००. शेकडा नफा = (१०० / ४००) × १०० = २५%." },
+      { id: "TAL08", category: "talathi", pyq: false, q: "महाराष्ट्रात 'महसूल दिन' दरवर्षी कोणत्या दिवशी साजरा केला जातो?", opts: ["१ मे", "१ ऑगस्ट", "१५ ऑगस्ट", "१ एप्रिल"], ans: 1, exp: "महाराष्ट्र शासनामार्फत दरवर्षी १ ऑगस्ट हा दिवस 'महसूल दिन' म्हणून साजरा केला जातो." },
+      { id: "TAL09", category: "talathi", pyq: true, q: "₹२,००० चे द.सा.द.शे. १०% दराने २ वर्षांचे सरळव्याज किती होईल?", opts: ["₹२००", "₹३००", "₹४००", "₹५००"], ans: 2, exp: "सरळव्याज = (२००० × १० × २) / १०० = ₹४००." },
+      { id: "TAL10", category: "talathi", pyq: false, q: "महाराष्ट्र लोकसेवा हक्क अधिनियम कोणत्या वर्षी लागू करण्यात आला?", opts: ["२०१२", "२०१४", "२०१५", "२०१८"], ans: 2, exp: "नागरिकांना विहित वेळेत सरकारी सेवा मिळाव्यात म्हणून 'महाराष्ट्र लोकसेवा हक्क अधिनियम, २०१५' लागू करण्यात आला." },
+      { id: "TAL11", category: "talathi", pyq: false, q: "तहसीलदाराची निवड कोणामार्फत केली जाते?", opts: ["जिल्हा परिषद", "राज्य शासन (MPSC मार्फत)", "केंद्र शासन", "ग्रामपंचायत"], ans: 1, exp: "तहसीलदार हा राज्य शासनाचा राजपत्रित अधिकारी असून त्याची निवड MPSC मार्फत केली जाते." },
+      { id: "TAL12", category: "talathi", pyq: true, q: "ई-पीक पाहणी (E-Pik Pahani) अ‍ॅप कोणत्या विभागाशी संबंधित आहे?", opts: ["शिक्षण विभाग", "महसूल व कृषी विभाग", "गृह विभाग", "आरोग्य विभाग"], ans: 1, exp: "शेतकऱ्यांना स्वतःच्या पिकांची नोंद ७/१२ वर ऑनलाइन करता यावी म्हणून महसूल विभागाने ई-पीक पाहणी अ‍ॅप सुरू केले आहे." },
+
+      // -------------------- MARATHI VYAKARAN (12 Qs) --------------------
+      { id: "MAR01", category: "marathi", pyq: true, q: "'सूर्योदय' या शब्दाचा योग्य संधी विग्रह कोणता?", opts: ["सूर्य + दय", "सूर्य + उदय", "सूर्यो + दय", "सुर + उदय"], ans: 1, exp: "सूर्य + उदय = सूर्योदय. अ/आ पुढे उ/ऊ आल्यास त्यांचा 'ओ' होतो (गुण स्वरसंधी)." },
+      { id: "MAR02", category: "marathi", pyq: true, q: "'पुरणपोळी' हा शब्द कोणत्या समासाचे उदाहरण आहे?", opts: ["अव्ययीभाव समास", "द्वंद्व समास", "मध्यमपदलोपी तत्पुरुष समास", "बहुव्रीही समास"], ans: 2, exp: "'पुरण घालून केलेली पोळी' असा विग्रह होतो. मधली पदे लोप पावल्याने हा मध्यमपदलोपी समास आहे." },
+      { id: "MAR03", category: "marathi", pyq: true, q: "'रामाने रावणाला मारले.' या वाक्याचा प्रयोग ओळखा.", opts: ["कर्तरी प्रयोग", "कर्मणी प्रयोग", "भावे प्रयोग", "सकर्मक कर्तरी"], ans: 2, exp: "कर्ता (रामाने) व कर्म (रावणाला) या दोघांनाही विभक्ती प्रत्यय असल्यास 'भावे प्रयोग' होतो." },
+      { id: "MAR04", category: "marathi", pyq: false, q: "मराठी भाषेत एकूण किती विभक्ती मानल्या जातात?", opts: ["६", "७", "८", "९"], ans: 2, exp: "प्रथमा ते सप्तमी आणि संबोधन अशा एकूण ८ विभक्ती मराठी भाषेत आहेत." },
+      { id: "MAR05", category: "marathi", pyq: true, q: "'उंटावरून शेळ्या हाकणे' या म्हणीचा योग्य अर्थ कोणता?", opts: ["वेगाने काम करणे", "कामात भाग न घेता वरून सूचना देणे", "खूप कष्ट करणे", "अशक्य गोष्ट करणे"], ans: 1, exp: "स्वतः काम न करता केवळ लांबून निरर्थक सल्ले देणे याला 'उंटावरून शेळ्या हाकणे' म्हणतात." },
+      { id: "MAR06", category: "marathi", pyq: false, q: "'अमृत' या शब्दाचा योग्य विरुद्धार्थी शब्द कोणता?", opts: ["सुधा", "पियुष", "विष", "मधुर"], ans: 2, exp: "अमृत म्हणजे जीवन देणारे पेय, तर त्याचा विरुद्धार्थी शब्द 'विष' असा होतो." },
+      { id: "MAR07", category: "marathi", pyq: true, q: "खालीलपैकी कोणता शब्द 'पाणी' या शब्दाचा समानार्थी नाही?", opts: ["जल", "नीर", "उदक", "अनिल"], ans: 3, exp: "जल, नीर आणि उदक म्हणजे पाणी; तर 'अनिल' म्हणजे वारा (पवन) होय." },
+      { id: "MAR08", category: "marathi", pyq: false, q: "'आम्ही गहू खातो.' या वाक्यात कोणती शब्दशक्ती आहे?", opts: ["अभिधा", "लक्षणा", "व्यंजना", "यापैकी नाही"], ans: 1, exp: "गहू म्हणजे गव्हापासून बनवलेली पोळी असा लक्ष्यार्थ घेतल्याने येथे 'लक्षणा' शब्दशक्ती आहे." },
+      { id: "MAR09", category: "marathi", pyq: true, q: "खालीलपैकी शुद्ध शब्द कोणता आहे?", opts: ["आशिर्वाद", "आशीर्वाद", "अशीर्वाद", "आशीरवाद"], ans: 1, exp: "'आशीर्वाद' हा शुद्धलेखनाच्या नियमानुसार अचूक शब्द आहे." },
+      { id: "MAR10", category: "marathi", pyq: false, q: "'सावळाच रंग तुझा पावसाळी नभापरी' या ओळीतील अलंकार ओळखा.", opts: ["रूपक", "उपमा", "उत्प्रेक्षा", "यमक"], ans: 1, exp: "'परी' या साम्यवाचक शब्दाचा वापर करून तुलना केली असल्याने येथे 'उपमा' अलंकार आहे." },
+      { id: "MAR11", category: "marathi", pyq: false, q: "आधुनिक मराठी वर्णमालेत सध्या एकूण किती वर्ण मानले जातात?", opts: ["४८", "५०", "५२", "५४"], ans: 2, exp: "शासन निर्णयानुसार (अ‍ॅ, ऑ व क्ष, ज्ञ सह) आधुनिक मराठी वर्णमालेत एकूण ५२ वर्ण आहेत." },
+      { id: "MAR12", category: "marathi", pyq: true, q: "'आजोबांनी नातवाला गोष्ट सांगितली.' यात 'गोष्ट' हे कोणते कर्म आहे?", opts: ["प्रत्यक्ष कर्म", "अप्रत्यक्ष कर्म", "कर्ता", "क्रियापद"], ans: 0, exp: "क्रियापदाला 'काय' ने प्रश्न विचारल्यास मिळणारे उत्तर (गोष्ट) हे 'प्रत्यक्ष कर्म' असते." },
+
+      // -------------------- MAHARASHTRA GK (12 Qs) --------------------
+      { id: "GK01", category: "gk", pyq: true, q: "महाराष्ट्र राज्यात सध्या एकूण किती जिल्हे आहेत?", opts: ["३४", "३५", "३६", "३८"], ans: 2, exp: "१ ऑगस्ट २०१४ रोजी पालघर या ३६ व्या जिल्ह्याची निर्मिती झाली." },
+      { id: "GK02", category: "gk", pyq: false, q: "महाराष्ट्र शासनाने अधिकृत 'राज्यगीत' म्हणून कोणते गीत स्वीकारले आहे?", opts: ["वंदे मातरम्", "जय जय महाराष्ट्र माझा", "माझा मराठीची बोलू कौतुके", "गर्जा महाराष्ट्र माझा"], ans: 1, exp: "फेब्रुवारी २०२३ पासून 'जय जय महाराष्ट्र माझा' हे गीत महाराष्ट्राचे अधिकृत राज्यगीत आहे." },
+      { id: "GK03", category: "gk", pyq: true, q: "महाराष्ट्राचा राज्य प्राणी कोणता आहे?", opts: ["वाघ", "हरिण", "शेकरू", "नीलगाय"], ans: 2, exp: "भीमाशंकर अभयारण्यात आढळणारी मोठी खार म्हणजेच 'शेकरू' हा महाराष्ट्राचा राज्य प्राणी आहे." },
+      { id: "GK04", category: "gk", pyq: true, q: "महाराष्ट्रातील सर्वात उंच शिखर कोणते आहे?", opts: ["साल्हेर", "महाबळेश्वर", "कळसूबाई", "तोरणा"], ans: 2, exp: "अहिल्यानगर जिल्ह्यातील कळसूबाई (१६४६ मी.) हे महाराष्ट्रातील सर्वात उंच शिखर आहे." },
+      { id: "GK05", category: "gk", pyq: true, q: "महाराष्ट्रातील सर्वात लांब नदी कोणती आहे?", opts: ["कृष्णा", "तापी", "गोदावरी", "भीमा"], ans: 2, exp: "त्र्यंबकेश्वर येथे उगम पावणारी 'गोदावरी' ही महाराष्ट्रातील सर्वात लांब नदी (दक्षिण गंगा) आहे." },
+      { id: "GK06", category: "gk", pyq: false, q: "छत्रपती शिवाजी महाराजांचा राज्याभिषेक कोणत्या किल्ल्यावर झाला?", opts: ["प्रतापगड", "रायगड", "सिंहगड", "राजगड"], ans: 1, exp: "६ जून १६७४ रोजी रायगड किल्ल्यावर छत्रपती शिवाजी महाराजांचा राज्याभिषेक झाला." },
+      { id: "GK07", category: "gk", pyq: false, q: "जगप्रसिद्ध लोणार हे खाऱ्या पाण्याचे सरोवर कोणत्या जिल्ह्यात आहे?", opts: ["जालना", "बुलढाणा", "अकोला", "वाशीम"], ans: 1, exp: "उल्कापातामुळे निर्माण झालेले लोणार सरोवर बुलढाणा जिल्ह्यात आहे." },
+      { id: "GK08", category: "gk", pyq: true, q: "क्षेत्रफळाच्या दृष्टीने महाराष्ट्रातील सर्वात मोठा प्रशासकीय विभाग कोणता?", opts: ["पुणे विभाग", "नागपूर विभाग", "छत्रपती संभाजीनगर विभाग", "कोकण विभाग"], ans: 2, exp: "छत्रपती संभाजीनगर (मराठवाडा) विभागात सर्वाधिक ८ जिल्हे असून तो क्षेत्रफळाने सर्वात मोठा आहे." },
+      { id: "GK09", category: "gk", pyq: false, q: "डॉ. बाबासाहेब आंबेडकर यांचा 'स्टॅच्यू ऑफ नॉलेज' कोणत्या शहरात आहे?", opts: ["नागपूर", "लातूर", "मुंबई", "कोल्हापूर"], ans: 1, exp: "लातूर शहरात डॉ. बाबासाहेब आंबेडकर यांचा ७० फूट उंचीचा 'स्टॅच्यू ऑफ नॉलेज' उभारण्यात आला आहे." },
+      { id: "GK10", category: "gk", pyq: false, q: "महाराष्ट्राला एकूण किती किलोमीटर लांबीचा समुद्रकिनारा लाभला आहे?", opts: ["५२० किमी", "६२० किमी", "७२० किमी", "८२० किमी"], ans: 2, exp: "महाराष्ट्रातील कोकण किनारपट्टीची एकूण लांबी ७२० किमी आहे (सर्वाधिक रत्नागिरी जिल्ह्याला)." },
+      { id: "GK11", category: "gk", pyq: true, q: "२४ सप्टेंबर १८७३ रोजी 'सत्यशोधक समाजाची' स्थापना कोणी केली?", opts: ["राजर्षी शाहू महाराज", "महात्मा जोतीराव फुले", "महर्षी कर्वे", "गोपाळ गणेश आगरकर"], ans: 1, exp: "महात्मा जोतीराव फुले यांनी पुणे येथे २४ सप्टेंबर १८७३ रोजी सत्यशोधक समाजाची स्थापना केली." },
+      { id: "GK12", category: "gk", pyq: false, q: "महाराष्ट्राचे 'मँचेस्टर' म्हणून कोणते शहर ओळखले जाते?", opts: ["सोलापूर", "इचलकरंजी", "मालेगाव", "भिवंडी"], ans: 1, exp: "कोल्हापूर जिल्ह्यातील इचलकरंजी हे शहर वस्त्रोद्योगामुळे महाराष्ट्राचे मँचेस्टर म्हणून ओळखले जाते." },
+
+      // -------------------- GRAMSEVAK & SARALSEVA (12 Qs) --------------------
+      { id: "GRM01", category: "gramsevak", pyq: true, q: "भारतात त्रिस्तरीय पंचायत राज व्यवस्थेची शिफारस कोणत्या समितीने केली?", opts: ["अशोक मेहता समिती", "बलवंतराय मेहता समिती", "वसंतराव नाईक समिती", "सिंघवी समिती"], ans: 1, exp: "१९५७ च्या बलवंतराय मेहता समितीने ग्रामपंचायत, पंचायत समिती व जिल्हा परिषद अशी त्रिस्तरीय शिफारस केली." },
+      { id: "GRM02", category: "gramsevak", pyq: true, q: "पंचायत राज व्यवस्थेला घटनात्मक दर्जा कोणत्या घटनादुरुस्तीने मिळाला?", opts: ["४२ वी", "४४ वी", "७३ वी", "७४ वी"], ans: 2, exp: "१९९२ च्या ७३ व्या घटनादुरुस्तीने पंचायत राज व्यवस्थेला घटनात्मक दर्जा व ११ वे परिशिष्ट जोडले गेले." },
+      { id: "GRM03", category: "gramsevak", pyq: false, q: "महाराष्ट्र राज्यात पंचायत राज व्यवस्था कधीपासून लागू करण्यात आली?", opts: ["१ मे १९६०", "१ मे १९६२", "२ ऑक्टोबर १९५९", "१ एप्रिल १९६५"], ans: 1, exp: "वसंतराव नाईक समितीच्या शिफारशीनुसार १ मे १९६२ पासून महाराष्ट्रात पंचायत राज सुरू झाले." },
+      { id: "GRM04", category: "gramsevak", pyq: true, q: "ग्रामपंचायतीचा पदसिद्ध सचिव म्हणून कोण काम पाहतो?", opts: ["सरपंच", "तलाठी", "ग्रामसेवक", "गटविकास अधिकारी"], ans: 2, exp: "ग्रामसेवक हा ग्रामपंचायतीचा प्रशासकीय व पदसिद्ध सचिव असतो." },
+      { id: "GRM05", category: "gramsevak", pyq: false, q: "ग्रामसभेचे अध्यक्षस्थान कोण भूषवतो?", opts: ["ग्रामसेवक", "सरपंच", "तलाठी", "गटविकास अधिकारी"], ans: 1, exp: "सरपंच हे ग्रामसभेचे अध्यक्ष असतात; त्यांच्या अनुपस्थितीत उपसरपंच अध्यक्षस्थान भूषवतात." },
+      { id: "GRM06", category: "gramsevak", pyq: false, q: "जिल्हा परिषदेचा प्रशासकीय प्रमुख कोण असतो?", opts: ["जिल्हाधिकारी", "जिल्हा परिषद अध्यक्ष", "मुख्य कार्यकारी अधिकारी (CEO)", "तहसीलदार"], ans: 2, exp: "मुख्य कार्यकारी अधिकारी (CEO) हा आयएएस दर्जाचा अधिकारी जिल्हा परिषदेचा प्रशासकीय प्रमुख असतो." },
+      { id: "GRM07", category: "gramsevak", pyq: true, q: "भारतीय संविधानाच्या कोणत्या कलमात ग्रामपंचायतीच्या स्थापनेची तरतूद आहे?", opts: ["कलम ३२", "कलम ४०", "कलम ४४", "कलम ५१"], ans: 1, exp: "राज्य धोरणाच्या मार्गदर्शक तत्त्वांमधील 'कलम ४०' मध्ये ग्रामपंचायतींच्या स्थापनेची तरतूद आहे." },
+      { id: "GRM08", category: "gramsevak", pyq: false, q: "कापूस पिकासाठी कोणती मृदा सर्वात उपयुक्त मानली जाते?", opts: ["जांभी मृदा", "काळी रेगूर मृदा", "गाळाची मृदा", "तांबडी मृदा"], ans: 1, exp: "बेसॉल्ट खडकापासून तयार झालेली काळी रेगूर मृदा ओलावा टिकवून धरत असल्याने कापसासाठी उत्तम असते." },
+      { id: "GRM09", category: "gramsevak", pyq: true, q: "एका आर्थिक वर्षात किमान किती ग्रामसभा घेणे बंधनकारक आहे?", opts: ["२", "४", "६", "१२"], ans: 1, exp: "महाराष्ट्र ग्रामपंचायत अधिनियमानुसार एका आर्थिक वर्षात किमान ४ ग्रामसभा घेणे बंधनकारक आहे." },
+      { id: "GRM10", category: "gramsevak", pyq: false, q: "महाराष्ट्रातील पहिले कृषी विद्यापीठ (महात्मा फुले कृषी विद्यापीठ) कोठे आहे?", opts: ["अकोला", "राहुरी", "परभणी", "दापोली"], ans: 1, exp: "१९६८ मध्ये स्थापन झालेले महात्मा फुले कृषी विद्यापीठ अहिल्यानगर जिल्ह्यातील राहुरी येथे आहे." },
+      { id: "GRM11", category: "gramsevak", pyq: false, q: "मानवी रक्ताचा लाल रंग कोणत्या घटकामुळे असतो?", opts: ["प्लाझ्मा", "हिमोग्लोबिन", "इन्सुलिन", "कॅल्शियम"], ans: 1, exp: "तांबड्या रक्तपेशींमधील 'हिमोग्लोबिन' या लोहयुक्त प्रथिनामुळे रक्ताला लाल रंग प्राप्त होतो." },
+      { id: "GRM12", category: "gramsevak", pyq: true, q: "पंचायत समितीचा प्रशासकीय प्रमुख कोण असतो?", opts: ["सभापती", "गटविकास अधिकारी (BDO)", "तहसीलदार", "ग्रामसेवक"], ans: 1, exp: "गटविकास अधिकारी (Block Development Officer - BDO) हा पंचायत समितीचा प्रशासकीय प्रमुख असतो." }
+    ];
+
+    // =========================================================================
+    // 3. 5 DETAILED MARATHI STUDY NOTES (AdSense-Ready Rich Content)
+    // =========================================================================
+    const STUDY_NOTES = [
+      {
+        tag: "Police Bharti 2027",
+        title: "पोलीस भरती २०२७: संपूर्ण अभ्यासक्रम, वयोमर्यादा व मैदानी चाचणी",
+        summary: "लेखी परीक्षा १०० गुण, मैदानी चाचणी ५० गुण, वयोमर्यादा आणि यशाची रणनीती.",
+        body: `
+          <p>महाराष्ट्र पोलीस शिपाई भरतीमध्ये <strong>मैदानी चाचणी (५० गुण)</strong> आणि <strong>लेखी परीक्षा (१०० गुण)</strong> असे दोन मुख्य टप्पे असतात. लेखी परीक्षेत निगेटिव्ह मार्किंग नसते.</p>
+          <p><strong>वयोमर्यादा:</strong> खुला प्रवर्ग १८ ते २८ वर्षे, मागासवर्गीय प्रवर्ग १८ ते ३३ वर्षे (शासन निर्णयानुसार बदल लागू).</p>
+          <p><strong>लेखी परीक्षा अभ्यासक्रम (१०० गुण - ९० मिनिटे):</strong></p>
+          <ul>
+            <li>मराठी व्याकरण: २५ प्रश्न (२५ गुण)</li>
+            <li>सामान्य ज्ञान व चालू घडामोडी: २५ प्रश्न (२५ गुण)</li>
+            <li>अंकगणित: २५ प्रश्न (२५ गुण)</li>
+            <li>बुद्धिमत्ता चाचणी: २५ प्रश्न (२५ गुण)</li>
+          </ul>
+          <p><strong>मैदानी चाचणी (५० गुण):</strong> पुरुषांसाठी १६०० मी. धावणे (२० गुण), १०० मी. धावणे (१५ गुण), गोळाफेक (१५ गुण). महिलांसाठी ८०० मी. धावणे (२० गुण), १०० मी. धावणे (१५ गुण), गोळाफेक (१५ गुण).</p>
+        `
+      },
+      {
+        tag: "Talathi 2027",
+        title: "तलाठी भरती २०२७: परीक्षा स्वरूप (TCS/IBPS पॅटर्न) व अभ्यासक्रम",
+        summary: "१०० प्रश्न (२०० गुण) ऑनलाइन CBT परीक्षा आणि विषयनिहाय तयारी.",
+        body: `
+          <p>तलाठी भरती परीक्षा TCS/IBPS पॅटर्ननुसार ऑनलाइन (CBT) पद्धतीने घेतली जाते. एकूण <strong>१०० प्रश्न व २०० गुण</strong> असून वेळ २ तास असतो.</p>
+          <ul>
+            <li><strong>मराठी (२५ प्रश्न - ५० गुण):</strong> समानार्थी, विरुद्धार्थी, म्हणी, वाक्प्रचार, प्रयोग, समास, शुद्धलेखन व उताऱ्यावरील प्रश्न.</li>
+            <li><strong>इंग्रजी (२५ प्रश्न - ५० गुण):</strong> Vocabulary, Synonyms, Antonyms, Voice, Narration, Error Spotting, Idioms.</li>
+            <li><strong>सामान्य ज्ञान (२५ प्रश्न - ५० गुण):</strong> महाराष्ट्र भूगोल, इतिहास, राज्यघटना, माहितीचा अधिकार, चालू घडामोडी, जनगणना.</li>
+            <li><strong>गणित व बुद्धिमत्ता (२५ प्रश्न - ५० गुण):</strong> संख्यामालिका, टक्केवारी, सरासरी, नफा-तोटा, नातेसंबंध, बैठक व्यवस्था.</li>
+          </ul>
+          <p><strong>तयारीची टिप:</strong> TCS पॅटर्नमध्ये मागील प्रश्नपत्रिका (PYQ) आणि चालू घडामोडींवर भर दिल्यास १५०+ गुण सहज मिळतात.</p>
+        `
+      },
+      {
+        tag: "Marathi Grammar",
+        title: "मराठी व्याकरण: समास, प्रयोग व अलंकार - महत्त्वाच्या शॉर्ट नोट्स",
+        summary: "परीक्षेत हमखास विचारल्या जाणाऱ्या व्याकरण नियमांच्या सोप्या ट्रिक्स.",
+        body: `
+          <p><strong>१. प्रयोग ओळखण्याची सर्वात सोपी ट्रिक:</strong></p>
+          <ul>
+            <li>कर्त्याला प्रत्यय नसेल तर <strong>कर्तरी प्रयोग</strong> (उदा. राम आंबा खातो).</li>
+            <li>कर्त्याला प्रत्यय असेल पण कर्माला नसेल तर <strong>कर्मणी प्रयोग</strong> (उदा. रामाने आंबा खाल्ला).</li>
+            <li>कर्ता व कर्म दोघांनाही प्रत्यय असेल तर <strong>भावे प्रयोग</strong> (उदा. रामाने रावणाला मारले).</li>
+          </ul>
+          <p><strong>२. समासाचे ४ मुख्य प्रकार:</strong> अव्ययीभाव (पहिले पद प्रमुख), तत्पुरुष (दुसरे पद प्रमुख), द्वंद्व (दोन्ही पदे प्रमुख), बहुव्रीही (तिसऱ्याच पदाचा बोध).</p>
+          <p><strong>३. प्रमुख अलंकार:</strong> सम, सारखे, परी शब्द असल्यास <strong>उपमा</strong>; जणू, गमे, वाटे असल्यास <strong>उत्प्रेक्षा</strong>; आणि थेट एकरूपता दाखवल्यास <strong>रूपक</strong> अलंकार होतो.</p>
+        `
+      },
+      {
+        tag: "Maharashtra Geography",
+        title: "महाराष्ट्र भूगोल: प्रमुख नद्या, धरणे, शिखरे व अभयारण्ये",
+        summary: "सर्व सरळसेवा परीक्षांसाठी झटपट उजळणी (Quick Revision) वन-लाइनर्स.",
+        body: `
+          <ul>
+            <li><strong>प्रमुख नद्या:</strong> गोदावरी (उगम: त्र्यंबकेश्वर), कृष्णा (उगम: महाबळेश्वर), भीमा (उगम: भीमाशंकर), तापी (उगम: बैतूल, म.प्र.).</li>
+            <li><strong>प्रमुख धरणे:</strong> जायकवाडी / नाथसागर (गोदावरी - छ. संभाजीनगर), कोयना / शिवाजीसागर (कोयना - सातारा), उजनी (भीमा - सोलापूर).</li>
+            <li><strong>उंच शिखरे:</strong> १) कळसूबाई (१६४६ मी.), २) साल्हेर (१५६७ मी.), ३) महाबळेश्वर (१४३८ मी.), ४) हरिश्चंद्रगड (१४२४ मी.).</li>
+            <li><strong>अभयारण्ये:</strong> ताडोबा (चंद्रपूर - वाघ), भीमाशंकर (पुणे - शेकरू), मेळघाट (अमरावती), दाजीपूर / राधानगरी (कोल्हापूर - गवा).</li>
+          </ul>
+        `
+      },
+      {
+        tag: "Gramsevak & Saralseva",
+        title: "ग्रामसेवक व सरळसेवा भरती: तांत्रिक घटक व तयारीची रणनीती",
+        summary: "पंचायत राज, कृषी घटक आणि जिल्हा परिषद परीक्षेचे अचूक नियोजन.",
+        body: `
+          <p>ग्रामसेवक परीक्षेत मराठी, इंग्रजी, सामान्य ज्ञान आणि बुद्धिमत्ता यांसोबतच <strong>तांत्रिक घटक (४० प्रश्न - ८० गुण)</strong> अत्यंत निर्णायक ठरतो.</p>
+          <ul>
+            <li><strong>पंचायत राज:</strong> ७३ वी घटनादुरुस्ती, ग्रामसभा, ग्रामपंचायत अधिनियम १९५८, पंचायत समिती व जिल्हा परिषद रचना.</li>
+            <li><strong>कृषी व ग्रामीण विकास:</strong> मृदा प्रकार (काळी रेगूर, जांभी), खते, पीक संरक्षण, मनरेगा (MGNREGA) आणि सरकारी ग्रामीण योजना.</li>
+            <li><strong>तयारीची रणनीती:</strong> रोज किमान ३० तांत्रिक प्रश्नांचा सराव करा आणि ७३ व्या घटनादुरुस्तीची सर्व कलमे पाठ ठेवा.</li>
+          </ul>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 4. PERSISTENT STATE (Never-Repeat Engine + Stats)
+    // =========================================================================
+    const STORAGE_KEY = "mahabharti_hub_state_v3";
+
+    const DEFAULT_STATE = {
+      solvedIds: [],
+      wrongIds: [],
+      bookmarkedIds: [],
+      streak: 0,
+      lastActiveDate: null,
+      totalAttempted: 0,
+      totalCorrect: 0,
+      categoryStats: {},
+      darkMode: false,
+      soundEnabled: true
+    };
+
+    let state = loadState();
+    let activeTab = "home";
+    let practiceMode = "quick"; // "quick" | "mock" | "pyq"
+    let savedSubTab = "bookmarked"; // "bookmarked" | "wrong"
+    let deferredInstallPrompt = null;
+
+    // Active Exam Session
+    let exam = null;
+    let examTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          categoryStats: { ...(parsed.categoryStats || {}) }
+        };
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+      updateHeaderBadges();
+    }
+
+    function updateStreak() {
+      const today = new Date().toISOString().split("T")[0];
+      if (state.lastActiveDate === today) return;
+      const yesterday = new Date(Date.now() - 86400000).toISOString().split("T")[0];
+      state.streak = state.lastActiveDate === yesterday ? state.streak + 1 : 1;
+      state.lastActiveDate = today;
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", !!state.darkMode);
+    }
+
+    function updateHeaderBadges() {
+      const streakEl = document.getElementById("header-streak");
+      if (streakEl) streakEl.textContent = state.streak;
+      const dot = document.getElementById("saved-dot");
+      if (dot) dot.classList.toggle("show", state.bookmarkedIds.length > 0 || state.wrongIds.length > 0);
+    }
+
+    // Subtle Web Audio API Sound Effects
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = type === "correct" ? 680 : type === "wrong" ? 260 : 520;
+        gain.gain.value = 0.05;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.08);
+      } catch {}
+    }
+
+    // =========================================================================
+    // 5. EXTERNAL JSON ASYNC LOADER (5,000+ Questions Scaling)
+    // =========================================================================
+    async function loadExternalQuestionBanks() {
+      if (!Array.isArray(APP_CONFIG.externalJsonUrls)) return;
+      const existingIds = new Set(QUESTION_BANK.map(q => q.id));
+      let added = 0;
+
+      for (const url of APP_CONFIG.externalJsonUrls) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (!Array.isArray(data)) continue;
+          data.forEach(item => {
+            if (item && item.id && item.q && Array.isArray(item.opts) && item.opts.length === 4 && !existingIds.has(item.id)) {
+              existingIds.add(item.id);
+              QUESTION_BANK.push({
+                id: String(item.id),
+                category: item.category || "gk",
+                pyq: !!item.pyq,
+                q: item.q,
+                opts: item.opts,
+                ans: Number(item.ans),
+                exp: item.exp || ""
+              });
+              added++;
+            }
+          });
+        } catch {
+          // Silently ignore 404/CORS when run standalone
+        }
+      }
+
+      if (added > 0) {
+        showToast(`+${added} new questions loaded!`);
+        renderCurrentTab();
+      }
+    }
+
+    // =========================================================================
+    // 6. PWA SERVICE WORKER & INSTALL PROMPT
+    // =========================================================================
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function handleInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; });
+      } else {
+        openModal(
+          "Install App — MahaBharti Hub",
+          `
+          <p><strong>MahaBharti Hub</strong> इतर अ‍ॅप्सप्रमाणे तुमच्या मोबाईलच्या होम स्क्रीनवर ठेवण्यासाठी खालील पायऱ्या वापरा:</p>
+          <p><strong>Android (Chrome):</strong> उजव्या कोपऱ्यातील <strong>⋮</strong> मेनू उघडा → <strong>"Install app"</strong> किंवा <strong>"Add to Home screen"</strong> निवडा.</p>
+          <p><strong>iPhone (Safari):</strong> खालील <strong>Share</strong> बटणावर टॅप करा → <strong>"Add to Home Screen"</strong> निवडा.</p>
+          `
+        );
+      }
+    }
+
+    // =========================================================================
+    // 7. HELPERS (Never-Repeat, Shuffle, Formatting)
+    // =========================================================================
+    function getUnseen(filterFn = () => true) {
+      return QUESTION_BANK.filter(q => filterFn(q) && !state.solvedIds.includes(q.id));
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function seededShuffle(arr, seedStr) {
+      let seed = 0;
+      for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) % 2147483647;
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        seed = (seed * 16807) % 2147483647;
+        const j = seed % (i + 1);
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function getCategoryName(catId) {
+      const found = CATEGORIES.find(c => c.id === catId);
+      return found ? found.name : catId;
+    }
+
+    // =========================================================================
+    // 8. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById(`nav-${tab}`);
+      if (btn) btn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      if (activeTab === "home") renderHome();
+      else if (activeTab === "practice") renderPractice();
+      else if (activeTab === "saved") renderSaved();
+      else if (activeTab === "notes") renderNotes();
+      else if (activeTab === "menu") renderMenu();
+    }
+
+    // =========================================================================
+    // 9. HOME TAB
+    // =========================================================================
+    function renderHome() {
+      const acc = state.totalAttempted > 0 ? Math.round((state.totalCorrect / state.totalAttempted) * 100) : 0;
+
+      const catCards = CATEGORIES.map(cat => {
+        const total = QUESTION_BANK.filter(q => q.category === cat.id).length;
+        const unseen = getUnseen(q => q.category === cat.id).length;
+        const solved = total - unseen;
+        const pct = total > 0 ? Math.round((solved / total) * 100) : 0;
+        return `
+          <button class="cat-card" onclick="startCategoryFlow('${cat.id}', 'quick')">
+            <div class="cat-icon">${cat.icon}</div>
+            <div class="cat-info">
+              <div class="cat-name-row">
+                <h4 class="cat-name">${cat.name}</h4>
+                <span class="cat-count">${unseen} Unseen / ${total}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${pct === 100 ? 'green' : ''}" style="width:${pct}%"></div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("app-main").innerHTML = `
+        <!-- Quick Stats Strip -->
+        <div class="stats-strip">
+          <div class="stat-box">
+            <p class="stat-val">${state.solvedIds.length}/${QUESTION_BANK.length}</p>
+            <p class="stat-lbl">Solved</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-val green">${acc}%</p>
+            <p class="stat-lbl">Accuracy</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-val amber">🔥 ${state.streak}</p>
+            <p class="stat-lbl">Streak Days</p>
+          </div>
+        </div>
+
+        <!-- Today's Daily Quiz Card -->
+        <div class="hero-card">
+          <div class="hero-top">
+            <span class="pill-amber">Daily Quiz</span>
+            <span class="hero-meta">10 Qs • Auto-Rotate</span>
+          </div>
+          <h2 class="hero-title">आजची विशेष दैनंदिन चाचणी</h2>
+          <p class="hero-desc">दररोज नवे निवडक प्रश्न • झटपट मराठी स्पष्टीकरण • अचूक निकाल</p>
+          <button class="btn btn-amber btn-full" onclick="startDailyQuiz()">Start Quiz →</button>
+        </div>
+
+        <!-- Quick Action Cards -->
+        <div class="action-grid">
+          <button class="action-card" onclick="startPyqSpecial()">
+            <span class="action-icon">⭐</span>
+            <h4 class="action-title">PYQ Special</h4>
+            <p class="action-sub">मागील प्रश्नपत्रिका</p>
+          </button>
+          <button class="action-card" onclick="startFullMock()">
+            <span class="action-icon">⏱️</span>
+            <h4 class="action-title">Full Mock</h4>
+            <p class="action-sub">20 Qs / 15 Min</p>
+          </button>
+        </div>
+
+        <!-- 5 Exam Categories -->
+        <div>
+          <div class="section-head">
+            <h3 class="section-title">Exam Categories</h3>
+            <span class="section-badge">Never-Repeat</span>
+          </div>
+          <div class="cat-list">${catCards}</div>
+        </div>
+
+        <!-- SuperProfile PDF Bundle Promo Card -->
+        <div class="promo-card">
+          <span class="promo-badge">70% OFF • BESTSELLER</span>
+          <h3 class="promo-title">${APP_CONFIG.bundleTitle}</h3>
+          <p class="promo-sub">${APP_CONFIG.bundleSubtitle}</p>
+          <div class="promo-footer">
+            <div>
+              <span class="price-now">${APP_CONFIG.bundlePrice}</span>
+              <span class="price-old">${APP_CONFIG.bundleOldPrice}</span>
+            </div>
+            <a href="${APP_CONFIG.bundleUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-navy">Get PDF Kit →</a>
+          </div>
+        </div>
+
+        <!-- AdSense Slot -->
+        <div class="ad-slot">
+          <span class="ad-label">Advertisement</span>
+          <p class="ad-text">Google AdSense Responsive Ad Unit</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. PRACTICE TAB
+    // =========================================================================
+    function renderPractice() {
+      const catList = CATEGORIES.map(cat => {
+        const filterFn = practiceMode === "pyq"
+          ? q => q.category === cat.id && q.pyq
+          : q => q.category === cat.id;
+        const total = QUESTION_BANK.filter(filterFn).length;
+        const unseen = getUnseen(filterFn).length;
+        return `
+          <div class="cat-card" style="cursor:default;">
+            <div class="cat-icon">${cat.icon}</div>
+            <div class="cat-info">
+              <h4 class="cat-name">${cat.name}</h4>
+              <p class="action-sub" style="margin-top:2px;">${unseen} Unseen / ${total} Total</p>
+            </div>
+            <button class="btn btn-primary" style="padding:8px 13px; font-size:12px;" onclick="startCategoryFlow('${cat.id}', '${practiceMode}')">Start Quiz</button>
+          </div>
+        `;
+      }).join("");
+
+      const accBars = CATEGORIES.map(cat => {
+        const st = state.categoryStats[cat.id] || { attempted: 0, correct: 0 };
+        const pct = st.attempted > 0 ? Math.round((st.correct / st.attempted) * 100) : 0;
+        const colorCls = pct >= 70 ? "green" : pct >= 40 ? "amber" : "";
+        return `
+          <div style="margin-bottom:10px;">
+            <div class="cat-name-row" style="margin-bottom:4px;">
+              <span style="font-size:13px; font-weight:700;">${cat.name}</span>
+              <span style="font-size:12px; font-weight:700; color:var(--text-light);">${st.attempted > 0 ? pct + "%" : "—"}</span>
+            </div>
+            <div class="progress-track" style="margin-top:0;">
+              <div class="progress-fill ${colorCls}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("app-main").innerHTML = `
+        <div class="card">
+          <div class="section-head">
+            <h3 class="section-title">Select Practice Mode</h3>
+          </div>
+          <div class="seg-tabs">
+            <button class="seg-btn ${practiceMode === 'quick' ? 'active' : ''}" onclick="practiceMode='quick'; renderPractice();">Quick Practice</button>
+            <button class="seg-btn ${practiceMode === 'mock' ? 'active' : ''}" onclick="practiceMode='mock'; renderPractice();">Timed Mock</button>
+            <button class="seg-btn ${practiceMode === 'pyq' ? 'active' : ''}" onclick="practiceMode='pyq'; renderPractice();">PYQ Only</button>
+          </div>
+          <p class="action-sub" style="margin-top:10px;">
+            ${practiceMode === 'quick' ? '10 Qs • Instant Green/Red Answer & Marathi Explanation' : practiceMode === 'mock' ? '20 Qs • 15 Min Exam Mode with Question Palette & Mark' : 'Previous Year Questions (मागील प्रश्नपत्रिका) • Instant Answer'}
+          </p>
+        </div>
+
+        <div class="cat-list">${catList}</div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3 class="section-title">Subject-wise Accuracy</h3>
+          </div>
+          ${accBars}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. QUIZ LAUNCHERS & NEVER-REPEAT ENGINE
+    // =========================================================================
+    function startDailyQuiz() {
+      const todayKey = new Date().toISOString().split("T")[0];
+      let pool = getUnseen();
+      if (pool.length < 10) {
+        const rest = QUESTION_BANK.filter(q => !pool.includes(q));
+        pool = [...pool, ...seededShuffle(rest, todayKey)].slice(0, 10);
+      } else {
+        pool = seededShuffle(pool, todayKey).slice(0, 10);
+      }
+      launchExam("Daily Quiz", pool, "quick", 600);
+    }
+
+    function startPyqSpecial() {
+      const unseen = getUnseen(q => q.pyq);
+      if (unseen.length === 0) {
+        promptCategoryComplete("PYQ Special", () => {
+          launchExam("PYQ Special", shuffle(QUESTION_BANK.filter(q => q.pyq)).slice(0, 10), "quick", 600);
+        }, () => {
+          const pyqIds = new Set(QUESTION_BANK.filter(q => q.pyq).map(q => q.id));
+          state.solvedIds = state.solvedIds.filter(id => !pyqIds.has(id));
+          saveState();
+          startPyqSpecial();
+        });
+        return;
+      }
+      launchExam("PYQ Special", shuffle(unseen).slice(0, 10), "quick", 600);
+    }
+
+    function startFullMock() {
+      let pool = getUnseen();
+      if (pool.length < 20) {
+        const rest = QUESTION_BANK.filter(q => !pool.includes(q));
+        pool = [...pool, ...shuffle(rest)].slice(0, 20);
+      } else {
+        pool = shuffle(pool).slice(0, 20);
+      }
+      launchExam("Full Mock", pool, "mock", 900);
+    }
+
+    function startCategoryFlow(catId, mode) {
+      const filterFn = mode === "pyq"
+        ? q => q.category === catId && q.pyq
+        : q => q.category === catId;
+
+      const unseen = getUnseen(filterFn);
+      const count = mode === "mock" ? 20 : 10;
+      const duration = mode === "mock" ? 900 : 600;
+      const examMode = mode === "mock" ? "mock" : "quick";
+      const title = getCategoryName(catId);
+
+      if (unseen.length === 0) {
+        promptCategoryComplete(title, () => {
+          const allCat = QUESTION_BANK.filter(filterFn);
+          if (allCat.length === 0) return showToast("No questions available");
+          launchExam(title, shuffle(allCat).slice(0, count), examMode, duration);
+        }, () => {
+          const catIds = new Set(QUESTION_BANK.filter(filterFn).map(q => q.id));
+          state.solvedIds = state.solvedIds.filter(id => !catIds.has(id));
+          saveState();
+          startCategoryFlow(catId, mode);
+        });
+        return;
+      }
+
+      launchExam(title, shuffle(unseen).slice(0, count), examMode, duration);
+    }
+
+    function promptCategoryComplete(title, onPracticeAgain, onResetCat) {
+      openModal(
+        "All Questions Solved! 🎉",
+        `<p>तुम्ही <strong>${title}</strong> मधील सर्व नवीन प्रश्न सोडवले आहेत. तुम्हाला पुन्हा सराव करायचा आहे की हा विभाग रिसेट करायचा आहे?</p>`,
+        `
+        <button class="btn btn-ghost" onclick="closeModal(); (${onResetCat.toString()})()">Reset Category</button>
+        <button class="btn btn-primary" onclick="closeModal(); (${onPracticeAgain.toString()})()">Practice Again</button>
+        `
+      );
+    }
+
+    // =========================================================================
+    // 12. EXAM SCREEN ENGINE (Quick Practice vs Timed Mock)
+    // =========================================================================
+    function launchExam(title, questions, mode, durationSec) {
+      clearExamTimer();
+      exam = {
+        title,
+        questions,
+        mode, // "quick" | "mock"
+        idx: 0,
+        answers: {},
+        marked: new Set(),
+        duration: durationSec,
+        timeLeft: durationSec,
+        finished: false
+      };
+      document.getElementById("exam-screen").classList.add("show");
+      startExamTimer();
+      renderExamScreen();
+    }
+
+    function startExamTimer() {
+      clearExamTimer();
+      examTimer = setInterval(() => {
+        if (!exam || exam.finished) return clearExamTimer();
+        exam.timeLeft--;
+        const el = document.getElementById("exam-timer-txt");
+        if (el) el.textContent = formatTime(exam.timeLeft);
+        if (exam.timeLeft <= 0) submitExam();
+      }, 1000);
+    }
+
+    function clearExamTimer() {
+      if (examTimer) { clearInterval(examTimer); examTimer = null; }
+    }
+
+    function closeExamScreen() {
+      clearExamTimer();
+      exam = null;
+      document.getElementById("exam-screen").classList.remove("show");
+      renderCurrentTab();
+    }
+
+    function confirmExitExam() {
+      openModal(
+        "Exit Quiz?",
+        `<p>तुम्हाला ही सराव चाचणी मध्येच बंद करायची आहे का?</p>`,
+        `
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-red" onclick="closeModal(); closeExamScreen();">Exit</button>
+        `
+      );
+    }
+
+    function renderExamScreen() {
+      const q = exam.questions[exam.idx];
+      const total = exam.questions.length;
+      const userAns = exam.answers[exam.idx];
+      const isMarked = exam.marked.has(exam.idx);
+      const isBookmarked = state.bookmarkedIds.includes(q.id);
+      const isQuickAnswered = exam.mode === "quick" && userAns !== undefined;
+
+      const optsHtml = q.opts.map((opt, i) => {
+        let cls = "";
+        if (isQuickAnswered) {
+          if (i === q.ans) cls = "correct";
+          else if (i === userAns) cls = "wrong";
+        } else if (userAns === i) {
+          cls = "selected";
+        }
+        return `
+          <button class="opt-btn ${cls}" onclick="selectOption(${i})" ${isQuickAnswered ? "disabled" : ""}>
+            <span class="opt-letter">${OPT_LABELS[i]}</span>
+            <span class="opt-text">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      const expHtml = isQuickAnswered
+        ? `<div class="exp-box"><strong>स्पष्टीकरण:</strong> ${q.exp}</div>`
+        : "";
+
+      document.getElementById("exam-container").innerHTML = `
+        <div class="exam-topbar">
+          <button class="exam-icon-btn" style="color:var(--red);" onclick="confirmExitExam()">Exit</button>
+          <span class="exam-pill">Timer <span id="exam-timer-txt">${formatTime(exam.timeLeft)}</span></span>
+          <div style="display:flex; gap:6px;">
+            <button class="exam-icon-btn ${isBookmarked ? 'bookmarked' : ''}" onclick="toggleBookmark('${q.id}', true)">${isBookmarked ? '★' : '☆'}</button>
+            <button class="exam-icon-btn" onclick="openPalette()">${exam.idx + 1}/${total}</button>
+          </div>
+        </div>
+
+        <div class="exam-body">
+          <div class="card">
+            <div class="q-badges">
+              <span class="tag">${getCategoryName(q.category)}</span>
+              <div style="display:flex; gap:6px;">
+                ${q.pyq ? '<span class="tag pyq">PYQ</span>' : ''}
+                ${isMarked ? '<span class="tag marked">Marked</span>' : ''}
+              </div>
+            </div>
+            <h3 class="q-text">${exam.idx + 1}. ${q.q}</h3>
+          </div>
+
+          <div class="opts-list">${optsHtml}</div>
+          ${expHtml}
+        </div>
+
+        <div class="exam-footer">
+          <button class="btn btn-ghost" style="padding:11px 12px;" onclick="prevQuestion()" ${exam.idx === 0 ? "disabled" : ""}>Prev</button>
+          ${exam.mode === "mock" ? `<button class="btn btn-ghost" style="padding:11px 12px; color:var(--amber-dark);" onclick="toggleMark()">${isMarked ? 'Unmark' : 'Mark'}</button>` : ''}
+          <button class="btn btn-ghost" style="padding:11px 12px;" onclick="skipQuestion()">Skip</button>
+          ${exam.idx === total - 1
+            ? `<button class="btn btn-green" style="flex:1;" onclick="submitExam()">Submit</button>`
+            : `<button class="btn btn-primary" style="flex:1;" onclick="nextQuestion()">Next</button>`
+          }
+        </div>
+      `;
+    }
+
+    function selectOption(optIdx) {
+      const q = exam.questions[exam.idx];
+      if (exam.mode === "quick" && exam.answers[exam.idx] !== undefined) return;
+      exam.answers[exam.idx] = optIdx;
+      if (exam.mode === "quick") {
+        playTone(optIdx === q.ans ? "correct" : "wrong");
+      } else {
+        playTone("click");
+      }
+      renderExamScreen();
+    }
+
+    function toggleMark() {
+      if (exam.marked.has(exam.idx)) exam.marked.delete(exam.idx);
+      else exam.marked.add(exam.idx);
+      renderExamScreen();
+    }
+
+    function prevQuestion() {
+      if (exam.idx > 0) { exam.idx--; renderExamScreen(); }
+    }
+
+    function nextQuestion() {
+      if (exam.idx < exam.questions.length - 1) { exam.idx++; renderExamScreen(); }
+    }
+
+    function skipQuestion() {
+      delete exam.answers[exam.idx];
+      if (exam.idx < exam.questions.length - 1) { exam.idx++; renderExamScreen(); }
+      else submitExam();
+    }
+
+    function openPalette() {
+      const grid = exam.questions.map((_, i) => {
+        let cls = "";
+        if (i === exam.idx) cls = "current";
+        else if (exam.marked.has(i)) cls = "marked";
+        else if (exam.answers[i] !== undefined) cls = "answered";
+        return `<button class="pal-btn ${cls}" onclick="exam.idx=${i}; closeModal(); renderExamScreen();">${i + 1}</button>`;
+      }).join("");
+
+      openModal(
+        "Question Palette",
+        `
+        <div class="palette-grid">${grid}</div>
+        <p style="font-size:12px; margin-top:12px;">
+          🟢 Answered &nbsp; 🟠 Marked &nbsp; ⚪ Unanswered
+        </p>
+        `
+      );
+    }
+
+    // =========================================================================
+    // 13. SUBMIT & RESULT SCREEN
+    // =========================================================================
+    function submitExam() {
+      clearExamTimer();
+      exam.finished = true;
+      const timeTaken = Math.max(1, exam.duration - exam.timeLeft);
+
+      let correct = 0, wrong = 0, skipped = 0;
+
+      exam.questions.forEach((q, i) => {
+        const ans = exam.answers[i];
+        if (ans === undefined) {
+          skipped++;
+        } else {
+          if (!state.solvedIds.includes(q.id)) state.solvedIds.push(q.id);
+          if (!state.categoryStats[q.category]) state.categoryStats[q.category] = { attempted: 0, correct: 0 };
+          state.categoryStats[q.category].attempted++;
+
+          if (ans === q.ans) {
+            correct++;
+            state.categoryStats[q.category].correct++;
+            state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+          } else {
+            wrong++;
+            if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
+          }
+        }
+      });
+
+      state.totalAttempted += (correct + wrong);
+      state.totalCorrect += correct;
+      updateStreak();
+      saveState();
+
+      exam.result = { correct, wrong, skipped, timeTaken };
+      renderResultScreen();
+    }
+
+    function renderResultScreen() {
+      const { correct, wrong, skipped, timeTaken } = exam.result;
+      const total = exam.questions.length;
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const scorePct = Math.round((correct / total) * 100);
+      const dashOffset = 282.7 - (282.7 * scorePct) / 100;
+
+      const waText = `मी MahaBharti Hub वर ${exam.title} मध्ये ${correct}/${total} गुण (${accuracy}% Accuracy) मिळवले! 🏆 तू किती गुण मिळवशील? मोफत सराव करण्यासाठी क्लिक कर: ${window.location.href}`;
+      const waLink = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+
+      const reviewHtml = exam.questions.map((q, i) => {
+        const uAns = exam.answers[i];
+        const isCorrect = uAns === q.ans;
+        const isSkipped = uAns === undefined;
+        const isSaved = state.bookmarkedIds.includes(q.id);
+        const badgeStyle = isSkipped ? "" : isCorrect ? "background:var(--green-soft); color:var(--green);" : "background:var(--red-soft); color:var(--red);";
+
+        return `
+          <div class="card" style="padding:14px;">
+            <div class="q-badges">
+              <span class="tag" style="${badgeStyle}">Q.${i + 1} • ${isSkipped ? 'Skipped' : isCorrect ? 'Correct' : 'Wrong'}</span>
+              <button class="exam-icon-btn ${isSaved ? 'bookmarked' : ''}" onclick="toggleBookmark('${q.id}', false)">${isSaved ? '★ Saved' : '☆ Save'}</button>
+            </div>
+            <p style="margin:0 0 8px; font-weight:700; font-size:14px;">${q.q}</p>
+            ${!isSkipped && !isCorrect ? `<p style="margin:0 0 4px; font-size:12px; color:var(--red);"><strong>तुमचे उत्तर:</strong> ${OPT_LABELS[uAns]}) ${q.opts[uAns]}</p>` : ''}
+            <p style="margin:0 0 8px; font-size:12px; color:var(--green);"><strong>बरोबर उत्तर:</strong> ${OPT_LABELS[q.ans]}) ${q.opts[q.ans]}</p>
+            <div class="exp-box" style="font-size:12px;"><strong>स्पष्टीकरण:</strong> ${q.exp}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("exam-container").innerHTML = `
+        <div class="exam-topbar">
+          <span style="font-weight:800; font-size:14px;">${exam.title} — Score</span>
+          <button class="exam-icon-btn" onclick="closeExamScreen()">Home</button>
+        </div>
+
+        <div class="exam-body">
+          <!-- Score Summary Card -->
+          <div class="card" style="text-align:center;">
+            <div class="score-ring-wrap">
+              <svg width="120" height="120" style="transform:rotate(-90deg);" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="var(--border)" stroke-width="9"></circle>
+                <circle cx="50" cy="50" r="45" fill="none" stroke="var(--indigo)" stroke-width="9" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="${dashOffset}"></circle>
+              </svg>
+              <div class="score-ring-center">
+                <span style="font-size:22px; font-weight:800; color:var(--indigo);">${correct}/${total}</span>
+                <span style="font-size:11px; font-weight:700; color:var(--text-light);">${accuracy}% Accuracy</span>
+              </div>
+            </div>
+
+            <p style="margin:0 0 12px; font-size:12px; font-weight:700; color:var(--text-light);">Time Taken: ${formatTime(timeTaken)}</p>
+
+            <div class="stats-strip" style="margin-bottom:14px;">
+              <div class="stat-box"><p class="stat-val green">${correct}</p><p class="stat-lbl">Correct</p></div>
+              <div class="stat-box"><p class="stat-val" style="color:var(--red);">${wrong}</p><p class="stat-lbl">Wrong</p></div>
+              <div class="stat-box"><p class="stat-val" style="color:var(--text-light);">${skipped}</p><p class="stat-lbl">Skipped</p></div>
+            </div>
+
+            <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-full" style="margin-bottom:10px;">
+              Share on WhatsApp 📲
+            </a>
+            <button class="btn btn-primary btn-full" onclick="closeExamScreen()">Back to Home</button>
+          </div>
+
+          <!-- High-Conversion SuperProfile Bundle Card -->
+          <div class="promo-card">
+            <span class="promo-badge">LIMITED OFFER</span>
+            <h3 class="promo-title">${APP_CONFIG.bundleTitle}</h3>
+            <p class="promo-sub">${APP_CONFIG.bundleSubtitle}</p>
+            <div class="promo-footer">
+              <div>
+                <span class="price-now">${APP_CONFIG.bundlePrice}</span>
+                <span class="price-old">${APP_CONFIG.bundleOldPrice}</span>
+              </div>
+              <a href="${APP_CONFIG.bundleUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-amber">Download PDF →</a>
+            </div>
+          </div>
+
+          <!-- Expandable Review Toggle -->
+          <button class="btn btn-ghost btn-full" onclick="document.getElementById('review-list').classList.toggle('hidden')">
+            Review Answers (${total}) ▾
+          </button>
+
+          <div id="review-list" style="display:flex; flex-direction:column; gap:12px;">
+            ${reviewHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 14. SAVED TAB (Bookmarked & Wrong Answers)
+    // =========================================================================
+    function toggleBookmark(qId, inExam) {
+      if (state.bookmarkedIds.includes(qId)) {
+        state.bookmarkedIds = state.bookmarkedIds.filter(id => id !== qId);
+        showToast("Removed from Saved");
+      } else {
+        state.bookmarkedIds.push(qId);
+        showToast("Bookmarked ★");
+      }
+      saveState();
+      if (inExam && exam && !exam.finished) renderExamScreen();
+      else if (exam && exam.finished) renderResultScreen();
+      else if (activeTab === "saved") renderSaved();
+    }
+
+    function practiceWrongAnswers() {
+      const list = QUESTION_BANK.filter(q => state.wrongIds.includes(q.id));
+      if (list.length === 0) return;
+      launchExam("Wrong Answers", shuffle(list).slice(0, 15), "quick", list.length * 60);
+    }
+
+    function renderSaved() {
+      const ids = savedSubTab === "bookmarked" ? state.bookmarkedIds : state.wrongIds;
+      const items = QUESTION_BANK.filter(q => ids.includes(q.id));
+
+      const listHtml = items.length === 0
+        ? `
+          <div class="card" style="text-align:center; padding:28px 16px;">
+            <p style="font-size:28px; margin:0 0 8px;">${savedSubTab === 'bookmarked' ? '🔖' : '🎉'}</p>
+            <p style="margin:0; font-weight:800;">${savedSubTab === 'bookmarked' ? 'No Bookmarked Questions' : 'No Wrong Answers Yet!'}</p>
+            <p class="action-sub" style="margin-top:4px;">सराव करताना महत्त्वाचे प्रश्न बुकमार्क करा किंवा चुकलेले प्रश्न येथे पहा.</p>
+          </div>
+        `
+        : items.map(q => `
+          <div class="card" style="padding:14px;">
+            <div class="q-badges">
+              <span class="tag">${getCategoryName(q.category)}</span>
+              <button class="exam-icon-btn" style="color:var(--red);" onclick="${savedSubTab === 'bookmarked' ? `toggleBookmark('${q.id}', false)` : `state.wrongIds=state.wrongIds.filter(x=>x!=='${q.id}'); saveState(); renderSaved();`}">Remove</button>
+            </div>
+            <p style="margin:0 0 6px; font-weight:700; font-size:14px;">${q.q}</p>
+            <p style="margin:0 0 8px; font-size:12px; color:var(--green);"><strong>बरोबर उत्तर:</strong> ${OPT_LABELS[q.ans]}) ${q.opts[q.ans]}</p>
+            <div class="exp-box" style="font-size:12px;">${q.exp}</div>
+          </div>
+        `).join("");
+
+      document.getElementById("app-main").innerHTML = `
+        <div class="seg-tabs two-col">
+          <button class="seg-btn ${savedSubTab === 'bookmarked' ? 'active' : ''}" onclick="savedSubTab='bookmarked'; renderSaved();">Bookmarked (${state.bookmarkedIds.length})</button>
+          <button class="seg-btn ${savedSubTab === 'wrong' ? 'active' : ''}" onclick="savedSubTab='wrong'; renderSaved();">Wrong Answers (${state.wrongIds.length})</button>
+        </div>
+
+        ${savedSubTab === "wrong" && state.wrongIds.length > 0
+          ? `<button class="btn btn-amber btn-full" onclick="practiceWrongAnswers()">Practice Wrong Answers (${state.wrongIds.length}) →</button>`
+          : ''
+        }
+
+        <div style="display:flex; flex-direction:column; gap:12px;">${listHtml}</div>
+      `;
+    }
+
+    // =========================================================================
+    // 15. NOTES TAB (5 Rich Marathi Guides)
+    // =========================================================================
+    function renderNotes() {
+      const cards = STUDY_NOTES.map((n, i) => `
+        <button class="card" style="text-align:left; cursor:pointer; width:100%; font-family:var(--font-sans); color:var(--text-main);" onclick="openModal(STUDY_NOTES[${i}].title, STUDY_NOTES[${i}].body)">
+          <span class="tag" style="margin-bottom:8px; display:inline-block;">${n.tag}</span>
+          <h3 style="margin:0 0 6px; font-size:15px; font-weight:800; line-height:1.35;">${n.title}</h3>
+          <p class="action-sub" style="margin:0 0 8px;">${n.summary}</p>
+          <span style="font-size:12px; font-weight:800; color:var(--indigo);">Read Article →</span>
+        </button>
+      `).join("");
+
+      document.getElementById("app-main").innerHTML = `
+        <div>
+          <div class="section-head">
+            <h3 class="section-title">Study Notes & Syllabus</h3>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">${cards}</div>
+        </div>
+        <div class="ad-slot">
+          <span class="ad-label">Advertisement</span>
+          <p class="ad-text">Google AdSense Article Ad Unit</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 16. MENU & SETTINGS TAB + LEGAL MODALS
+    // =========================================================================
+    function renderMenu() {
+      document.getElementById("app-main").innerHTML = `
+        <div class="card">
+          <div class="section-head"><h3 class="section-title">Settings</h3></div>
+
+          <div class="menu-row" style="cursor:default;">
+            <div>
+              <div style="font-weight:700; font-size:14px;">Dark Mode</div>
+              <div class="action-sub">Comfortable night study theme</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" ${state.darkMode ? "checked" : ""} onchange="state.darkMode=this.checked; applyTheme(); saveState();" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="menu-row" style="cursor:default;">
+            <div>
+              <div style="font-weight:700; font-size:14px;">Sound</div>
+              <div class="action-sub">Subtle answer feedback tones</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" ${state.soundEnabled ? "checked" : ""} onchange="state.soundEnabled=this.checked; saveState();" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button class="menu-row" onclick="handleInstallApp()">
+            <span style="font-weight:700; font-size:14px; color:var(--indigo);">Install App</span>
+            <span style="font-size:12px; font-weight:800; color:var(--indigo);">Add ›</span>
+          </button>
+
+          <button class="menu-row" onclick="confirmResetProgress()">
+            <span style="font-weight:700; font-size:14px; color:var(--red);">Reset Progress</span>
+            <span style="font-size:12px; font-weight:800; color:var(--red);">Reset ›</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="section-head"><h3 class="section-title">Legal & Information</h3></div>
+          <button class="menu-row" onclick="openLegal('about')"><span>About Us</span><span>›</span></button>
+          <button class="menu-row" onclick="openLegal('privacy')"><span>Privacy Policy</span><span>›</span></button>
+          <button class="menu-row" onclick="openLegal('disclaimer')"><span>Disclaimer</span><span>›</span></button>
+          <button class="menu-row" onclick="openLegal('contact')"><span>Contact Us</span><span>›</span></button>
+        </div>
+
+        <p style="text-align:center; font-size:11px; color:var(--text-light); margin:0;">
+          © 2026–2027 ${APP_CONFIG.brandName}. All rights reserved.
+        </p>
+      `;
+    }
+
+    function confirmResetProgress() {
+      openModal(
+        "Reset Progress",
+        `<p>तुम्ही सोडवलेले सर्व प्रश्न, अचूकता आणि स्ट्रीक रिसेट होतील. सर्व प्रश्न पुन्हा नव्याने सरावासाठी उपलब्ध होतील. पुढे जायचे का?</p>`,
+        `
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-red" onclick="state.solvedIds=[]; state.wrongIds=[]; state.totalAttempted=0; state.totalCorrect=0; state.categoryStats={}; saveState(); closeModal(); renderMenu(); showToast('Progress Reset!');">Reset</button>
+        `
+      );
+    }
+
+    function openLegal(type) {
+      const map = {
+        about: {
+          title: "About Us",
+          body: `<p><strong>${APP_CONFIG.brandName}</strong> हे महाराष्ट्रातील पोलीस भरती, तलाठी भरती २०२७, ग्रामसेवक व सरळसेवा विद्यार्थ्यांसाठी तयार केलेले मोफत ऑनलाइन सराव अ‍ॅप आहे. दररोज नवे प्रश्न, अचूक मराठी स्पष्टीकरण आणि अभ्यासक्रम देणे हे आमचे उद्दिष्ट आहे.</p>`
+        },
+        privacy: {
+          title: "Privacy Policy",
+          body: `<p>At <strong>${APP_CONFIG.brandName}</strong>, we respect your privacy. No login or personal password is required. Quiz progress, bookmarks, and preferences are stored locally on your device using browser <code>localStorage</code>. Third-party ad partners like Google AdSense may use cookies to display relevant ads.</p>`
+        },
+        disclaimer: {
+          title: "Disclaimer",
+          body: `<p><strong>${APP_CONFIG.brandName}</strong> हे कोणतेही अधिकृत सरकारी अ‍ॅप नाही किंवा कोणत्याही सरकारी संस्थेशी संलग्न नाही. येथील सर्व प्रश्न व अभ्यास साहित्य केवळ शैक्षणिक सरावासाठी आहे.</p>`
+        },
+        contact: {
+          title: "Contact Us",
+          body: `<p>कोणत्याही प्रश्नाबाबत शंका, दुरुस्ती किंवा सूचना असल्यास आम्हाला ईमेल करा:</p><p><strong>${APP_CONFIG.contactEmail}</strong></p>`
+        }
+      };
+      openModal(map[type].title, map[type].body);
+    }
+
+    // =========================================================================
+    // 17. MODAL & TOAST UTILITIES
+    // =========================================================================
+    function openModal(title, bodyHtml, footHtml = "") {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = bodyHtml;
+      const foot = document.getElementById("modal-foot");
+      if (footHtml) {
+        foot.innerHTML = footHtml;
+        foot.classList.remove("hidden");
+      } else {
+        foot.innerHTML = "";
+        foot.classList.add("hidden");
+      }
+      document.getElementById("modal-overlay").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-overlay").classList.remove("show");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    // =========================================================================
+    // 18. INITIALIZE APP
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      applyTheme();
+      updateHeaderBadges();
+      renderHome();
+      loadExternalQuestionBanks();
+    });
+  </script>
+</body>
+</html>
