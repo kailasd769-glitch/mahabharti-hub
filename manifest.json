@@ -1,0 +1,24 @@
+{
+  "name": "MahaBharti Hub - मराठी सराव",
+  "short_name": "MahaBharti",
+  "description": "पोलीस भरती, तलाठी, ग्रामसेवक व सरळसेवा मोफत सराव परीक्षा अ‍ॅप",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135755.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135755.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
