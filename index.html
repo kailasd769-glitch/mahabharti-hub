@@ -1338,10 +1338,18 @@
     // =========================================================================
     // 5. EXTERNAL JSON ASYNC LOADER (5,000+ Questions Scaling)
     // =========================================================================
-    async function loadExternalQuestionBanks() {
+   async function loadExternalQuestionBanks() {
       if (!Array.isArray(APP_CONFIG.externalJsonUrls)) return;
       const existingIds = new Set(QUESTION_BANK.map(q => q.id));
       let added = 0;
+
+      const catMap = {
+        "पोलीस भरती": "police",
+        "तलाठी भरती २०२७": "talathi",
+        "मराठी व्याकरण": "marathi",
+        "महाराष्ट्र GK": "gk",
+        "ग्रामसेवक व सरळसेवा": "gramsevak"
+      };
 
       for (const url of APP_CONFIG.externalJsonUrls) {
         try {
@@ -1349,13 +1357,6 @@
           if (!res.ok) continue;
           const data = await res.json();
           if (!Array.isArray(data)) continue;
-          const catMap = {
-            "पोलीस भरती": "police",
-            "तलाठी भरती २०२७": "talathi",
-            "मराठी व्याकरण": "marathi",
-            "महाराष्ट्र GK": "gk",
-            "ग्रामसेवक व सरळसेवा": "gramsevak"
-          };
           data.forEach(item => {
             const opts = item.opts || item.options;
             if (item && item.id && item.q && Array.isArray(opts) && opts.length === 4 && !existingIds.has(item.id)) {
@@ -1369,8 +1370,6 @@
                 ans: Number(item.ans),
                 exp: item.exp || ""
               });
-            }
-          });
               added++;
             }
           });
